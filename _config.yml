@@ -75,6 +75,8 @@ pagination:
   sort_reverse: true
 kramdown:
   parse_block_html: true
+postfiles:
+  trailing_slash: true
 readme_index:
   with_frontmatter: true
 relative_links:
