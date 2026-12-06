@@ -20,6 +20,7 @@ module JekyllPagefind
       include Jekyll::Filters::URLFilters
 
       def index(site)
+        # `relative_url` reads the site from `@context`.
         @context = Liquid::Context.new({}, {}, { :site => site })
         config = site.config[CONFIG_KEY] || {}
         root_selector = config[ROOT_SELECTOR_KEY]
@@ -66,6 +67,7 @@ module JekyllPagefind
     include Jekyll::Filters::URLFilters
 
     def render(context)
+      # `relative_url` reads the site from `@context`.
       @context = context
       output_subdir = Hooks.output_subdir(context.registers[:site])
       <<~HTML.chomp
