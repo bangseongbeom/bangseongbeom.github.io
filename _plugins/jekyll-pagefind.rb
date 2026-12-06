@@ -30,7 +30,6 @@ module JekyllPagefind
         keep_index_url = config[KEEP_INDEX_URL_KEY]
         write_playground = config[WRITE_PLAYGROUND_KEY]
         include_characters = config[INCLUDE_CHARACTERS_KEY]
-        output_subdir = config[OUTPUT_SUBDIR_KEY] || DEFAULT_OUTPUT_SUBDIR
         Pagefind::Index.open(
           root_selector:,
           exclude_selectors:,
@@ -40,7 +39,7 @@ module JekyllPagefind
           keep_index_url:,
           write_playground:,
           include_characters:,
-          output_path: site.in_dest_dir(output_subdir)
+          output_path: site.in_dest_dir(output_subdir(site))
         ) do |index|
           documents(site).each do |document|
             next unless Jekyll::Page::HTML_EXTENSIONS.include?(document.output_ext)
@@ -51,11 +50,44 @@ module JekyllPagefind
         end
       end
 
+      def output_subdir(site)
+        (site.config[CONFIG_KEY] || {})[OUTPUT_SUBDIR_KEY] || DEFAULT_OUTPUT_SUBDIR
+      end
+
       private
 
       def documents(site)
         [site.pages, site.collections.values.map(&:docs)].flatten
       end
+    end
+  end
+
+  class HeadTag < Liquid::Tag
+    include Jekyll::Filters::URLFilters
+
+    def render(context)
+      @context = context
+      output_subdir = Hooks.output_subdir(context.registers[:site])
+      <<~HTML.chomp
+        <link rel="stylesheet" href="#{relative_url("#{output_subdir}/pagefind-component-ui.css")}">
+        <script src="#{relative_url("#{output_subdir}/pagefind-component-ui.js")}" defer></script>
+      HTML
+    end
+  end
+
+  class ModalTag < Liquid::Tag
+    def render(_context)
+      <<~HTML.chomp
+        <pagefind-modal #{@markup.strip}></pagefind-modal>
+      HTML
+    end
+  end
+
+  class ModalTriggerTag < Liquid::Tag
+    def render(_context)
+      <<~HTML.chomp
+        <pagefind-modal-trigger #{@markup.strip}></pagefind-modal-trigger>
+      HTML
     end
   end
 end
@@ -65,3 +97,7 @@ end
 Jekyll::Hooks.register :site, :post_write do |site|
   JekyllPagefind::Hooks.index(site)
 end
+
+Liquid::Template.register_tag("pagefind_head", JekyllPagefind::HeadTag)
+Liquid::Template.register_tag("pagefind_modal", JekyllPagefind::ModalTag)
+Liquid::Template.register_tag("pagefind_modal_trigger", JekyllPagefind::ModalTriggerTag)
