@@ -60,6 +60,7 @@ plugins:
   - jekyll-feed
   - jekyll-gfm-admonitions
   - jekyll-github-metadata
+  - jekyll-markdown
   - jekyll-optional-front-matter
   - jekyll-paginate-v2
   - jekyll-postfiles

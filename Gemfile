@@ -20,6 +20,7 @@ group :jekyll_plugins do
   gem "jekyll-feed", "~> 0.12"
   gem "jekyll-gfm-admonitions"
   gem "jekyll-github-metadata"
+  gem "jekyll-markdown"
   gem "jekyll-optional-front-matter"
   gem "jekyll-paginate-v2", github: "bangseongbeom/jekyll-paginate-v2"
   gem "jekyll-postfiles", github: "bangseongbeom/jekyll-postfiles"

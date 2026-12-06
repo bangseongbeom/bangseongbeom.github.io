@@ -89,6 +89,8 @@ GEM
     jekyll-github-metadata (2.16.1)
       jekyll (>= 3.4, < 5.0)
       octokit (>= 4, < 7, != 4.4.0)
+    jekyll-markdown (0.1.0)
+      jekyll (>= 4.0, < 5.0)
     jekyll-optional-front-matter (0.3.3)
       jekyll (>= 3.0, < 5.0)
     jekyll-readme-index (0.5.1)
@@ -165,6 +167,7 @@ DEPENDENCIES
   jekyll-feed (~> 0.12)
   jekyll-gfm-admonitions
   jekyll-github-metadata
+  jekyll-markdown
   jekyll-optional-front-matter
   jekyll-paginate-v2!
   jekyll-postfiles!
@@ -205,6 +208,7 @@ CHECKSUMS
   jekyll-feed (0.17.0) sha256=689aab16c877949bb9e7a5c436de6278318a51ecb974792232fd94d8b3acfcc3
   jekyll-gfm-admonitions (1.4.4) sha256=3f68edb0046abe71ad300a92ec02146b6dd1e7c6313eb91fce3302310b2289d0
   jekyll-github-metadata (2.16.1) sha256=4cf29988bdaf24774a7bc07fae71e54424ddfaa2895f742d8fa3036d0db65b4c
+  jekyll-markdown (0.1.0) sha256=a08abff68e5445e96da7dcab99d0e70a7fcd34150b8a769b1f21b5624739fe82
   jekyll-optional-front-matter (0.3.3) sha256=fc96976ffaa5515b3ad7d553199011aa98782c13694dfbd1a6278ede88212a6e
   jekyll-paginate-v2 (3.0.0)
   jekyll-postfiles (3.1.0)
