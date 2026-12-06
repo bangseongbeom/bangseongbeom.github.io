@@ -7,6 +7,7 @@ module JekyllPagefind
     CONFIG_KEY = "pagefind"
     OUTPUT_SUBDIR_KEY = "output_subdir"
     DEFAULT_OUTPUT_SUBDIR = "pagefind"
+    FRONT_MATTER_KEY = "pagefind"
 
     class << self
       include Jekyll::Filters::URLFilters
@@ -23,6 +24,7 @@ module JekyllPagefind
           documents(site).each do |document|
             next unless Jekyll::Page::HTML_EXTENSIONS.include?(document.output_ext)
             next unless document.write?
+            next if document.data[FRONT_MATTER_KEY] == false
 
             index.add_html_file(content: document.output, url: relative_url(document.url))
           end
