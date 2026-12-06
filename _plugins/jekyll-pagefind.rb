@@ -63,33 +63,11 @@ module JekyllPagefind
     end
   end
 
-  class HeadTag < Liquid::Tag
+  module Filters
     include Jekyll::Filters::URLFilters
 
-    def render(context)
-      # `relative_url` reads the site from `@context`.
-      @context = context
-      output_subdir = Hooks.output_subdir(context.registers[:site])
-      <<~HTML.chomp
-        <link rel="stylesheet" href="#{relative_url("#{output_subdir}/pagefind-component-ui.css")}">
-        <script src="#{relative_url("#{output_subdir}/pagefind-component-ui.js")}" defer></script>
-      HTML
-    end
-  end
-
-  class ModalTag < Liquid::Tag
-    def render(_context)
-      <<~HTML.chomp
-        <pagefind-modal #{@markup.strip}></pagefind-modal>
-      HTML
-    end
-  end
-
-  class ModalTriggerTag < Liquid::Tag
-    def render(_context)
-      <<~HTML.chomp
-        <pagefind-modal-trigger #{@markup.strip}></pagefind-modal-trigger>
-      HTML
+    def pagefind_url(input)
+      relative_url("#{Hooks.output_subdir(@context.registers[:site])}/#{input}")
     end
   end
 end
@@ -100,6 +78,4 @@ Jekyll::Hooks.register :site, :post_write do |site|
   JekyllPagefind::Hooks.index(site)
 end
 
-Liquid::Template.register_tag("pagefind_head", JekyllPagefind::HeadTag)
-Liquid::Template.register_tag("pagefind_modal", JekyllPagefind::ModalTag)
-Liquid::Template.register_tag("pagefind_modal_trigger", JekyllPagefind::ModalTriggerTag)
+Liquid::Template.register_filter(JekyllPagefind::Filters)

@@ -1,6 +1,6 @@
 <div class="nav-items">
   {%- if site.minima.show_pagefind %}
-  {% pagefind_modal_trigger class="nav-item" %}
+  <pagefind-modal-trigger class="nav-item"></pagefind-modal-trigger>
   {%- endif -%}
   {%- for path in include.paths -%}
   {%- assign hyperpage = site.pages | where: "path", path | first -%}

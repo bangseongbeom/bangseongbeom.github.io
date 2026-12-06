@@ -3,8 +3,9 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {%- seo -%}
-  {%- if site.minima.show_pagefind -%}
-    {%- pagefind_head -%}
+  {%- if site.minima.show_pagefind %}
+    <link rel="stylesheet" href="{{ 'pagefind-component-ui.css' | pagefind_url }}">
+    <script src="{{ 'pagefind-component-ui.js' | pagefind_url }}" defer></script>
   {%- endif -%}
   <link id="main-stylesheet" rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
   {%- feed_meta -%}
