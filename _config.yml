@@ -62,6 +62,7 @@ plugins:
   - jekyll-github-metadata
   - jekyll-markdown
   - jekyll-optional-front-matter
+  - jekyll-pagefind-search
   - jekyll-paginate-v2
   - jekyll-postfiles
   - jekyll-readme-index

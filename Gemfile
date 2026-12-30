@@ -10,7 +10,6 @@ source "https://rubygems.org"
 gem "jekyll", "~> 4.4.1"
 # This is the default theme for new Jekyll sites. You may change this to anything you like.
 gem "minima", github: "jekyll/minima", ref: "4de3223"
-gem "pagefind", "~> 1.6"
 # If you want to use GitHub Pages, remove the "gem "jekyll"" above and
 # uncomment the line below. To upgrade, run `bundle update github-pages`.
 # gem "github-pages", group: :jekyll_plugins
@@ -22,6 +21,7 @@ group :jekyll_plugins do
   gem "jekyll-github-metadata"
   gem "jekyll-markdown"
   gem "jekyll-optional-front-matter"
+  gem "jekyll-pagefind-search"
   gem "jekyll-paginate-v2", github: "bangseongbeom/jekyll-paginate-v2"
   gem "jekyll-postfiles", github: "bangseongbeom/jekyll-postfiles"
   gem "jekyll-readme-index"
