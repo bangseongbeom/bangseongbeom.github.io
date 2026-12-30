@@ -1,6 +1,6 @@
 GIT
   remote: https://github.com/bangseongbeom/jekyll-paginate-v2.git
-  revision: 20cbb4b3d2157f11628df6011934c27b608ddfed
+  revision: c4cf2cd679f0f24673fe7104deec2e3b780c6e7f
   specs:
     jekyll-paginate-v2 (3.0.0)
       jekyll (>= 3.0, < 5.0)

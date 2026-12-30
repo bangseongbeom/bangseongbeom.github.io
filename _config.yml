@@ -73,7 +73,7 @@ plugins:
 pagination:
   enabled: true
   per_page: 20
-  title: ":title"
+  title: false
   sort_reverse: true
 kramdown:
   parse_block_html: true
