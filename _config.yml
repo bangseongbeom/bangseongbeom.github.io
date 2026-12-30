@@ -58,6 +58,7 @@ minima:
 plugins:
   - jekyll-default-layout
   - jekyll-feed
+  - jekyll-footnotes-title
   - jekyll-gfm-admonitions
   - jekyll-github-metadata
   - jekyll-markdown

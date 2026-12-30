@@ -82,6 +82,8 @@ GEM
       jekyll (>= 3.0, < 5.0)
     jekyll-feed (0.17.0)
       jekyll (>= 3.7, < 5.0)
+    jekyll-footnotes-title (0.1.0)
+      jekyll (>= 4.0, < 5.0)
     jekyll-gfm-admonitions (1.4.4)
       cssminify (~> 1.0)
       jekyll (>= 3.0, < 5.0)
@@ -168,6 +170,7 @@ DEPENDENCIES
   jekyll (~> 4.4.1)
   jekyll-default-layout
   jekyll-feed (~> 0.12)
+  jekyll-footnotes-title
   jekyll-gfm-admonitions
   jekyll-github-metadata
   jekyll-markdown
@@ -210,6 +213,7 @@ CHECKSUMS
   jekyll (4.4.1) sha256=4c1144d857a5b2b80d45b8cf5138289579a9f8136aadfa6dd684b31fe2bc18c1
   jekyll-default-layout (0.2.0) sha256=33a15feea08290930030c2ff693597c80be34bb620cef083c0e35b2a4496a644
   jekyll-feed (0.17.0) sha256=689aab16c877949bb9e7a5c436de6278318a51ecb974792232fd94d8b3acfcc3
+  jekyll-footnotes-title (0.1.0) sha256=9d529b70599f1800c10cd201fc29478aaaf8fdb276daa33b0edf383365d659dd
   jekyll-gfm-admonitions (1.4.4) sha256=3f68edb0046abe71ad300a92ec02146b6dd1e7c6313eb91fce3302310b2289d0
   jekyll-github-metadata (2.16.1) sha256=4cf29988bdaf24774a7bc07fae71e54424ddfaa2895f742d8fa3036d0db65b4c
   jekyll-markdown (0.1.0) sha256=a08abff68e5445e96da7dcab99d0e70a7fcd34150b8a769b1f21b5624739fe82

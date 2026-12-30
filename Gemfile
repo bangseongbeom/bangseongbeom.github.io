@@ -17,6 +17,7 @@ gem "minima", github: "jekyll/minima", ref: "4de3223"
 group :jekyll_plugins do
   gem "jekyll-default-layout"
   gem "jekyll-feed", "~> 0.12"
+  gem "jekyll-footnotes-title"
   gem "jekyll-gfm-admonitions"
   gem "jekyll-github-metadata"
   gem "jekyll-markdown"
